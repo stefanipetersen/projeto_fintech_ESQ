@@ -49,9 +49,8 @@
         <aside id="sidebar" class="absolute lg:relative z-40 w-64 h-full glass border-r border-cardBorder transition-transform duration-300 transform -translate-x-full lg:translate-x-0 flex flex-col backdrop-blur-2xl">
             <!-- Logo -->
             <div class="h-24 flex items-center px-8 border-b border-cardBorder">
-                <div class="relative flex items-center justify-center mr-4">
-                    <i class="ph ph-hexagon-fill text-4xl text-primary drop-shadow-[0_0_10px_rgba(0,240,255,0.8)]"></i>
-                    <i class="ph ph-hexagon absolute text-4xl text-white opacity-50"></i>
+                <div class="relative flex items-center justify-center mr-0">
+            
                 </div>
                 <h1 class="text-2xl font-bold tracking-widest uppercase">ESQ<span class="text-primary">.</span></h1>
                 <button id="drawer-close" class="lg:hidden ml-auto text-textSecondary hover:text-white">
@@ -83,7 +82,19 @@
                     <li>
                         <a href="#" class="nav-link flex items-center gap-4 px-4 py-3.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all">
                             <i class="ph ph-calendar-blank text-2xl"></i>
-                            <span class="font-medium tracking-wide">Agenda</span>
+                            <span class="font-medium tracking-wide">Planejamento</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center gap-4 px-4 py-3.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all">
+                            <i class="ph ph-money text-2xl"></i>
+                            <span class="font-medium tracking-wide">Gastos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center gap-4 px-4 py-3.5 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all">
+                            <i class="ph ph-gear text-2xl"></i>
+                            <span class="font-medium tracking-wide">Configurações</span>
                         </a>
                     </li>
                 </ul>
@@ -114,6 +125,167 @@
                     <i class="ph ph-list text-3xl"></i>
                 </button>
             </header>
+
+            <!-- Rolagem -->
+            <div class="flex-1 overflow-y-auto p-6 lg:p-10 relative">
+                
+                <!-- Brilho do fundo -->
+                <div class="absolute top-0 right-0 w-full h-96 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none"></div>
+
+                <!-- Dashboard -->
+                <section id="dashboard" class="relative z-10 flex-col gap-8 flex opacity-100 transition-opacity duration-500">
+                    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-2">
+                        <div>
+                            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-2 tracking-tight">Dashboard</span></h2>
+                            <p class="text-textSecondary text-lg font-light tracking-wide">Monitoramento em tempo real do seu ecossistema financeiro</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <button class="p-3 rounded-xl glass text-textSecondary hover:text-white transition-all hover:border-primary/50 hover:shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                                <i class="ph ph-bell text-xl"></i>
+                            </button>
+                            <button class="flex items-center gap-2 bg-primary text-background font-bold py-3 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] hover:bg-white">
+                                <i class="ph ph-plus-circle text-xl"></i>
+                                <span>Nova Transação</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Quadros -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+                        <div class="glass tech-card p-8 rounded-2xl relative overflow-hidden group">
+                            <div class="absolute -right-6 -top-6 text-primary opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                <i class="ph-fill ph-cpu text-9xl"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="text-textSecondary text-sm font-medium tracking-widest uppercase">Saldo Disponível</div>
+                                    <div class="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+                                        <i class="ph ph-wallet text-2xl"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-4xl font-bold text-white mb-3 tracking-tight">R$ 12.450<span class="text-textSecondary text-2xl">,05</span></h3>
+                                <div class="flex items-center text-success text-sm font-medium gap-2 bg-success/10 w-fit px-3 py-1 rounded-full border border-success/20">
+                                    <i class="ph ph-trend-up"></i>
+                                    <span>+2.5% no mês</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass tech-card p-8 rounded-2xl relative overflow-hidden group">
+                            <div class="absolute -right-6 -top-6 text-success opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                <i class="ph-fill ph-arrow-up-right text-9xl"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="text-textSecondary text-sm font-medium tracking-widest uppercase">Receitas</div>
+                                    <div class="w-12 h-12 rounded-xl bg-success/10 border border-success/20 flex items-center justify-center text-success shadow-[0_0_15px_rgba(0,255,65,0.2)]">
+                                        <i class="ph ph-arrow-down-left text-2xl"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-4xl font-bold text-white mb-3 tracking-tight">R$ 15.200<span class="text-textSecondary text-2xl">,00</span></h3>
+                                <div class="flex items-center text-success text-sm font-medium gap-2 bg-success/10 w-fit px-3 py-1 rounded-full border border-success/20">
+                                    <i class="ph ph-trend-up"></i>
+                                    <span>+5.1% no mês</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass tech-card p-8 rounded-2xl relative overflow-hidden group">
+                            <div class="absolute -right-6 -top-6 text-error opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                <i class="ph-fill ph-arrow-down-right text-9xl"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="text-textSecondary text-sm font-medium tracking-widest uppercase">Despesas</div>
+                                    <div class="w-12 h-12 rounded-xl bg-error/10 border border-error/20 flex items-center justify-center text-error shadow-[0_0_15px_rgba(255,0,60,0.2)]">
+                                        <i class="ph ph-arrow-up-right text-2xl"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-4xl font-bold text-white mb-3 tracking-tight">R$ 4.850<span class="text-textSecondary text-2xl">,60</span></h3>
+                                <div class="flex items-center text-error text-sm font-medium gap-2 bg-error/10 w-fit px-3 py-1 rounded-full border border-error/20">
+                                    <i class="ph ph-trend-down"></i>
+                                    <span>-1.2% no mês</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass tech-card p-8 rounded-2xl relative overflow-hidden group">
+                            <div class="absolute -right-6 -top-6 text-secondary opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                <i class="ph-fill ph-lightning text-9xl"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="text-textSecondary text-sm font-medium tracking-widest uppercase">Poupança</div>
+                                    <div class="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary shadow-[0_0_15px_rgba(176,38,255,0.2)]">
+                                        <i class="ph ph-lightning text-2xl"></i>
+                                    </div>
+                                </div>
+                                <h3 class="text-4xl font-bold text-white mb-3 tracking-tight">R$ 10.350<span class="text-textSecondary text-2xl">,00</span></h3>
+                                <div class="flex items-center text-success text-sm font-medium gap-2 bg-success/10 w-fit px-3 py-1 rounded-full border border-success/20">
+                                    <i class="ph ph-check-circle"></i>
+                                    <span>Meta Atingida</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linha inferior -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                        <!-- Evolução das Metas -->
+                        <div class="glass tech-card p-8 rounded-2xl">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <h3 class="text-2xl font-bold tracking-tight">Objetivos</h3>
+                                    <p class="text-textSecondary text-sm mt-1">Progresso atual</p>
+                                </div>
+                                <button class="text-primary hover:text-white text-sm font-medium transition-colors p-2 bg-primary/10 rounded-lg hover:bg-primary/20">Ver todos</button>
+                            </div>
+                            
+                            <div class="space-y-8">
+                                <div>
+                                    <div class="flex justify-between items-end mb-3">
+                                        <div>
+                                            <span class="font-bold text-white tracking-wide block">Carro Elétrico</span>
+                                            <span class="text-xs text-textSecondary">R$ 100.000 / R$ 100.000</span>
+                                        </div>
+                                        <span class="text-primary font-bold text-lg drop-shadow-[0_0_5px_rgba(0,240,255,0.5)]">100%</span>
+                                    </div>
+                                    <div class="w-full bg-black/50 rounded-full h-2 border border-cardBorder overflow-hidden">
+                                        <div class="bg-primary h-full rounded-full shadow-[0_0_10px_rgba(0,240,255,0.8)] relative">
+                                            <div class="absolute top-0 left-0 w-full h-full bg-white/20 animate-pulse" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-end mb-3">
+                                        <div>
+                                            <span class="font-bold text-white tracking-wide block">Viagem Tokyo</span>
+                                            <span class="text-xs text-textSecondary">R$ 8.000 / R$ 20.000</span>
+                                        </div>
+                                        <span class="text-secondary font-bold text-lg drop-shadow-[0_0_5px_rgba(176,38,255,0.5)]">40%</span>
+                                    </div>
+                                    <div class="w-full bg-black/50 rounded-full h-2 border border-cardBorder overflow-hidden">
+                                        <div class="bg-secondary h-full rounded-full shadow-[0_0_10px_rgba(176,38,255,0.8)]" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-end mb-3">
+                                        <div>
+                                            <span class="font-bold text-white tracking-wide block">Reserva de Emergência</span>
+                                            <span class="text-xs text-textSecondary">R$ 27.000 / R$ 30.000</span>
+                                        </div>
+                                        <span class="text-success font-bold text-lg drop-shadow-[0_0_5px_rgba(0,255,65,0.5)]">90%</span>
+                                    </div>
+                                    <div class="w-full bg-black/50 rounded-full h-2 border border-cardBorder overflow-hidden">
+                                        <div class="bg-success h-full rounded-full shadow-[0_0_10px_rgba(0,255,65,0.8)]" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
         </main>
     </div>
     
