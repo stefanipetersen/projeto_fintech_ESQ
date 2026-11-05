@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, type FormEvent } from 'react'
 import Alert from '../../components/Alert'
-import { inputClass } from '../../components/FormField'
+import AuthInput from '../../components/AuthInput'
+import AuthLayout from '../../components/AuthLayout'
 import { useAuth } from '../../context/AuthContext'
 
 export default function LoginPage() {
@@ -38,38 +39,27 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6">
-      <form onSubmit={entrar} className="glass rounded-2xl p-10 w-full max-w-md space-y-6">
-        <h1 className="text-5xl font-bold tracking-widest uppercase text-center">
-          ESQ<span className="text-primary">.</span>
-        </h1>
-        <p className="text-center text-textSecondary">Entre na sua conta</p>
-
+    <AuthLayout aba="entrar" titulo="Bem-vindo de volta!" subtitulo="Entre para acompanhar as suas finanças.">
+      <form onSubmit={entrar} className="space-y-4">
         {cadastrado && <Alert tipo="sucesso">Cadastro realizado com sucesso! Faça login.</Alert>}
         {erro && <Alert tipo="erro">{erro}</Alert>}
 
-        <label className="block">
-          <span className="block text-sm text-textSecondary mb-2">E-mail</span>
-          <input className={inputClass} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label className="block">
-          <span className="block text-sm text-textSecondary mb-2">Senha</span>
-          <input className={inputClass} type="password" required value={senha} onChange={(e) => setSenha(e.target.value)} />
-        </label>
+        <AuthInput icone="ph-envelope-simple" type="email" placeholder="E-mail" autoComplete="email" value={email} onChange={setEmail} />
+        <AuthInput icone="ph-lock-simple" type="password" placeholder="Senha" autoComplete="current-password" value={senha} onChange={setSenha} />
 
-        <button
-          type="submit"
-          disabled={carregando}
-          className="w-full py-3 rounded-xl bg-primary text-background font-bold hover:bg-white transition-all disabled:opacity-50"
-        >
-          {carregando ? 'Entrando...' : 'Entrar'}
+        <button type="submit" disabled={carregando} className="btn bg-primaryDark text-white w-full py-3.5 justify-between px-6 hover:opacity-90">
+          <span className="flex-1 text-center">{carregando ? 'Entrando...' : 'Entrar'}</span>
+          <i className="ph ph-arrow-right text-xl"></i>
         </button>
-
-        <p className="text-center text-textSecondary text-sm">
-          Ainda não tem conta?{' '}
-          <Link href="/cadastro" className="text-primary hover:underline">Cadastre-se</Link>
-        </p>
       </form>
-    </div>
+
+
+      <p className="text-center text-textSecondary text-sm mt-6">
+        Ainda não tem conta?{' '}
+        <Link href="/cadastro" className="text-primaryDark font-medium hover:underline">
+          Criar conta
+        </Link>
+      </p>
+    </AuthLayout>
   )
 }

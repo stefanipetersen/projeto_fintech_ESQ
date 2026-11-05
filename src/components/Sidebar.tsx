@@ -3,12 +3,17 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
+import Logo from './Logo'
 
 const links = [
-  { href: '/', rotulo: 'Início', icone: 'ph-squares-four' },
-  { href: '/usuarios', rotulo: 'Usuários', icone: 'ph-users' },
+  { href: '/', rotulo: 'Início', icone: 'ph-house' },
+  { href: '/transacoes', rotulo: 'Transações', icone: 'ph-arrows-left-right' },
+  { href: '/metas', rotulo: 'Metas', icone: 'ph-target' },
+  { href: '/relatorios', rotulo: 'Relatórios', icone: 'ph-chart-bar' },
+  { href: '/gastos', rotulo: 'Gastos', icone: 'ph-receipt' },
   { href: '/contas', rotulo: 'Contas', icone: 'ph-wallet' },
   { href: '/investimentos', rotulo: 'Investimentos', icone: 'ph-chart-line-up' },
+  { href: '/configuracoes', rotulo: 'Configurações', icone: 'ph-gear' },
 ]
 
 interface SidebarProps {
@@ -17,7 +22,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ aberto, onFechar }: SidebarProps) {
-  const { usuario, logout } = useAuth()
+  const { logout } = useAuth()
   const pathname = usePathname()
   const router = useRouter()
 
@@ -28,19 +33,19 @@ export default function Sidebar({ aberto, onFechar }: SidebarProps) {
 
   return (
     <aside
-      className={`absolute lg:relative z-40 w-64 h-full glass border-r border-cardBorder transition-transform duration-300 transform ${
+      className={`absolute lg:relative z-40 w-60 h-full bg-card border-r border-cardBorder transition-transform duration-300 transform ${
         aberto ? 'translate-x-0' : '-translate-x-full'
-      } lg:translate-x-0 flex flex-col backdrop-blur-2xl`}
+      } lg:translate-x-0 flex flex-col`}
     >
-      <div className="h-24 flex items-center px-10 border-b border-cardBorder">
-        <h1 className="text-4xl font-bold tracking-widest uppercase">ESQ<span className="text-primary">.</span></h1>
-        <button onClick={onFechar} className="lg:hidden ml-auto text-textSecondary hover:text-white">
+      <div className="h-20 flex items-center justify-between px-6">
+        <Logo tamanho="text-2xl" />
+        <button onClick={onFechar} className="lg:hidden text-textSecondary" aria-label="Fechar menu">
           <i className="ph ph-x text-2xl"></i>
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto py-8 no-scrollbar">
-        <ul className="space-y-3 px-6">
+      <nav className="flex-1 overflow-y-auto py-2 no-scrollbar" aria-label="Menu principal">
+        <ul className="space-y-1 px-4">
           {links.map((link) => {
             const ativo = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)
             return (
@@ -48,14 +53,13 @@ export default function Sidebar({ aberto, onFechar }: SidebarProps) {
                 <Link
                   href={link.href}
                   onClick={onFechar}
-                  className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all ${
-                    ativo
-                      ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(0,240,255,0.1)] font-semibold'
-                      : 'text-textSecondary hover:text-white hover:bg-white/5 font-medium'
+                  aria-current={ativo ? 'page' : undefined}
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-colors ${
+                    ativo ? 'bg-soft text-primary font-semibold' : 'text-textSecondary hover:text-textPrimary hover:bg-soft/60'
                   }`}
                 >
-                  <i className={`ph ${link.icone} text-2xl`}></i>
-                  <span className="tracking-wide">{link.rotulo}</span>
+                  <i className={`ph ${link.icone} text-xl`}></i>
+                  <span>{link.rotulo}</span>
                 </Link>
               </li>
             )
@@ -63,29 +67,12 @@ export default function Sidebar({ aberto, onFechar }: SidebarProps) {
         </ul>
       </nav>
 
-      {usuario && (
-        <div className="p-6 border-t border-cardBorder">
-          <div className="flex items-center gap-4 p-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`https://ui-avatars.com/api/?name=${encodeURIComponent(usuario.nmUsuario)}&background=00F0FF&color=000&bold=true`}
-              alt="Perfil"
-              className="w-10 h-10 rounded-full border border-primary/50 shadow-[0_0_10px_rgba(0,240,255,0.3)]"
-            />
-            <div className="min-w-0">
-              <h4 className="text-sm font-bold text-white truncate">{usuario.nmUsuario}</h4>
-              <p className="text-xs text-textSecondary truncate">{usuario.dsEmail}</p>
-            </div>
-          </div>
-          <button
-            onClick={sair}
-            className="mt-3 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-textSecondary hover:text-error hover:bg-error/10 transition-all"
-          >
-            <i className="ph ph-sign-out text-xl"></i>
-            <span>Sair</span>
-          </button>
-        </div>
-      )}
+      <div className="p-4">
+        <button onClick={sair} className="btn-outline w-full justify-start gap-3 px-4">
+          <i className="ph ph-sign-out text-xl text-error"></i>
+          <span>Sair</span>
+        </button>
+      </div>
     </aside>
   )
 }

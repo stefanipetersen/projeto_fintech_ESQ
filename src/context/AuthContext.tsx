@@ -9,6 +9,7 @@ interface AuthContextValor {
   carregado: boolean // false até lermos o localStorage no navegador
   login: (email: string, senha: string) => Promise<void>
   logout: () => void
+  atualizarUsuario: (atualizado: Usuario) => void // depois de editar o perfil
 }
 
 const AuthContext = createContext<AuthContextValor | null>(null)
@@ -39,7 +40,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUsuario(null)
   }
 
-  return <AuthContext.Provider value={{ usuario, carregado, login, logout }}>{children}</AuthContext.Provider>
+  function atualizarUsuario(atualizado: Usuario) {
+    localStorage.setItem(CHAVE, JSON.stringify(atualizado))
+    setUsuario(atualizado)
+  }
+
+  return (
+    <AuthContext.Provider value={{ usuario, carregado, login, logout, atualizarUsuario }}>{children}</AuthContext.Provider>
+  )
 }
 
 // hook para qualquer componente acessar o usuário logado

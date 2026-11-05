@@ -1,30 +1,47 @@
+import Modal from './Modal'
+
 interface ConfirmDialogProps {
   texto: string
   onConfirmar: () => void
   onCancelar: () => void
+  titulo?: string
+  rotuloConfirmar?: string
+  opcao?: { rotulo: string; marcada: boolean; onChange: (marcada: boolean) => void } // caixa extra, ex.: "excluir também os próximos meses"
 }
 
-export default function ConfirmDialog({ texto, onConfirmar, onCancelar }: ConfirmDialogProps) {
+export default function ConfirmDialog({
+  texto,
+  onConfirmar,
+  onCancelar,
+  titulo = 'Confirmar exclusão',
+  rotuloConfirmar = 'Excluir',
+  opcao,
+}: ConfirmDialogProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
-      <div className="glass rounded-2xl p-8 w-full max-w-sm space-y-6">
-        <h3 className="text-xl font-bold">Confirmar exclusão</h3>
+    <Modal onFechar={onCancelar} largura="max-w-sm">
+      <div className="space-y-6">
+        <h3 className="text-xl font-bold">{titulo}</h3>
         <p className="text-textSecondary">{texto}</p>
+        {opcao && (
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={opcao.marcada}
+              onChange={(e) => opcao.onChange(e.target.checked)}
+              className="mt-0.5 w-4 h-4 accent-primary"
+            />
+            <span>{opcao.rotulo}</span>
+          </label>
+        )}
         <div className="flex justify-end gap-3">
-          <button
-            onClick={onCancelar}
-            className="px-5 py-3 rounded-xl text-textSecondary hover:text-white hover:bg-white/5 transition-all"
-          >
+          <button onClick={onCancelar} className="btn-outline">
             Cancelar
           </button>
-          <button
-            onClick={onConfirmar}
-            className="px-6 py-3 rounded-xl bg-error text-white font-bold hover:opacity-80 transition-all"
-          >
-            Excluir
+          <button onClick={onConfirmar} className="btn-danger">
+            {rotuloConfirmar}
           </button>
         </div>
       </div>
-    </div>
+    </Modal>
   )
 }

@@ -1,23 +1,30 @@
 import type { Config } from 'tailwindcss'
 
+// As cores vêm de variáveis CSS (src/app/globals.css) para o tema claro e o escuro usarem os mesmos nomes
+const cor = (variavel: string) => `rgb(var(--c-${variavel}) / <alpha-value>)`
+
 const config: Config = {
+  darkMode: 'class',
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        primary: '#00F0FF',
-        secondary: '#B026FF',
-        success: '#00FF41',
-        warning: '#FFDD00',
-        error: '#FF003C',
-        background: '#050505',
-        card: 'rgba(15, 15, 20, 0.6)',
-        cardBorder: 'rgba(255, 255, 255, 0.05)',
-        textPrimary: '#FFFFFF',
-        textSecondary: '#8B949E',
+        primary: cor('primary'),
+        primaryDark: cor('primary-dark'),
+        soft: cor('soft'),
+        success: cor('success'),
+        warning: cor('warning'),
+        error: cor('error'),
+        info: cor('info'),
+        secondary: cor('violet'),
+        background: cor('bg'),
+        card: cor('card'),
+        cardBorder: cor('border'),
+        textPrimary: cor('text'),
+        textSecondary: cor('muted'),
       },
       fontFamily: {
-        sans: ['Outfit', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
       },
     },
   },
